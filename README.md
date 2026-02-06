@@ -1,10 +1,64 @@
 # 📊 StatCheck
 
+[English](#english) | [中文](#中文)
+
+---
+
+<a name="english"></a>
+## English
+
+**AI Paper Statistics Analyzer** — Check statistical rigor before submission, avoid reviewer criticism
+
+> "Only 3 seeds and you claim SOTA?" — Never hear this again
+
+### 🎯 What is this?
+
+StatCheck helps researchers automatically check statistical rigor before submission:
+
+- 🎲 Are random seeds sufficient?
+- 📊 Is statistical significance reported?
+- 📈 Are baselines reasonable?
+- 🔬 Is ablation study complete?
+- 📁 Any data leakage risk?
+- 📝 Is reproducibility adequate?
+
+### 🚀 Quick Start
+
+```bash
+# Install
+npm install -g statcheck
+
+# Check paper
+statcheck ./my_paper.pdf
+
+# Or use arXiv link
+statcheck https://arxiv.org/abs/2401.12345
+
+# English output
+statcheck ./paper.pdf --language en
+```
+
+### 🔍 Check Items
+
+| Category | Checks | Severity |
+|----------|--------|----------|
+| **🎲 Randomness** | Seed count, mean±std | 🔴 Critical |
+| **📊 Significance** | p-value, CI, effect size | 🔴 Critical |
+| **📈 Baseline** | SOTA comparison, recency | 🟡 Warning |
+| **🔬 Ablation** | Completeness, coverage | 🟡 Warning |
+| **📁 Dataset** | Public, split, leakage | 🔴 Critical |
+| **📝 Reproducibility** | Code, hyperparams, env | 🟡 Warning |
+
+---
+
+<a name="中文"></a>
+## 中文
+
 **AI 论文统计分析助手** — 投稿前自查统计严谨性，避免被审稿人挑刺
 
 > "3 个 seed 就敢说 SOTA？" —— 再也不会被这样质疑
 
-## 🎯 这是什么？
+### 🎯 这是什么？
 
 StatCheck 帮助科研人员在投稿前自动检查论文的统计严谨性：
 
@@ -15,7 +69,7 @@ StatCheck 帮助科研人员在投稿前自动检查论文的统计严谨性：
 - 📁 数据集是否有泄露风险
 - 📝 可复现性是否达标
 
-## 🚀 快速开始
+### 🚀 快速开始
 
 ```bash
 # 安装
@@ -26,170 +80,105 @@ statcheck ./my_paper.pdf
 
 # 或者用 arXiv 链接
 statcheck https://arxiv.org/abs/2401.12345
+
+# 中文输出（默认）
+statcheck ./paper.pdf --language zh
 ```
 
-## 📋 输出示例
+### 🔍 检查项
+
+| 类别 | 检查内容 | 严重程度 |
+|------|----------|----------|
+| **🎲 随机性** | seed 数量、均值±标准差 | 🔴 严重 |
+| **📊 显著性** | p 值、置信区间、效应量 | 🔴 严重 |
+| **📈 Baseline** | SOTA 对比、年份 | 🟡 警告 |
+| **🔬 消融** | 完整性、覆盖度 | 🟡 警告 |
+| **📁 数据集** | 公开性、划分、泄露 | 🔴 严重 |
+| **📝 复现性** | 代码、超参、环境 | 🟡 警告 |
+
+---
+
+## 📋 Output Example / 输出示例
 
 ```
-📋 StatCheck 报告
+📋 StatCheck Report / 报告
 
-论文：《基于 Transformer 的多模态情感分析》
+Paper / 论文：Multi-Modal Sentiment Analysis with Transformer
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🔴 严重问题 (3)
+🔴 Critical Issues / 严重问题 (2)
 
-1. 随机种子不足
-   检测到：3 seeds
-   建议：至少 5 seeds，最好 10 seeds
-   位置：Section 4.2, Table 2
-
-2. 缺少统计显著性检验
-   检测到：未报告 p 值或置信区间
-   建议：添加配对 t-test 或 Wilcoxon 检验
+1. Insufficient Random Seeds / 随机种子不足
+   Detected / 检测到：3 seeds
+   Suggestion / 建议：Use at least 5 seeds, preferably 10
    
-3. Baseline 过时
-   检测到：最新 baseline 是 2022 年
-   建议：添加 2024 年 SOTA 对比
+2. Missing Statistical Significance / 缺少统计显著性检验
+   Detected / 检测到：No p-value reported
+   Suggestion / 建议：Add paired t-test or Wilcoxon test
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 建议改进 (2)
+🟡 Warnings / 建议改进 (2)
 
-1. 消融实验不完整
-   检测到：缺少对 cross-modal attention 的消融
+1. Baseline May Be Outdated / Baseline 可能过时
+   Detected / 检测到：Latest baseline from 2021
    
-2. 超参数不完整
-   检测到：未报告 learning rate scheduler
+2. Standard Deviation Not Reported / 未报告标准差
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-✅ 通过项 (4)
+✅ Passed / 通过项 (4)
 
-✓ 数据集公开可获取
-✓ Train/Test 划分合理
-✓ 代码承诺开源
-✓ 实验环境已说明
+✓ Dataset publicly available / 数据集公开可获取
+✓ Train/Test split explained / 划分已说明
+✓ Code available / 代码开源
+✓ Environment explained / 环境已说明
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-📊 综合评分：6.5/10
-🎯 预估审稿风险：中高
+📊 Score / 评分：5.8/10
+🎯 Review Risk / 审稿风险：High / 高
 ```
 
-## 🔍 检查项详解
-
-### 🎲 随机性检查
-
-| 检查项 | 说明 | 建议 |
-|--------|------|------|
-| Seed 数量 | 实验运行的随机种子数 | ≥5，最好 10 |
-| 均值±标准差 | 是否报告多次实验的统计量 | 必须报告 |
-| 结果稳定性 | 不同 seed 结果是否一致 | 标准差应较小 |
-
-### 📊 统计显著性
-
-| 检查项 | 说明 | 建议 |
-|--------|------|------|
-| p 值 | 是否报告统计检验结果 | p < 0.05 |
-| 置信区间 | 是否报告 95% CI | 推荐报告 |
-| 效应量 | 是否报告 Cohen's d 等 | 推荐报告 |
-| 多重比较校正 | 多组比较是否校正 | Bonferroni/FDR |
-
-### 📈 Baseline 合理性
-
-| 检查项 | 说明 | 建议 |
-|--------|------|------|
-| SOTA 对比 | 是否包含最新 SOTA | 必须包含 |
-| Baseline 年份 | 对比方法是否过时 | 近 2 年内 |
-| 公平对比 | 是否使用相同设置 | 必须公平 |
-
-### 🔬 消融实验
-
-| 检查项 | 说明 | 建议 |
-|--------|------|------|
-| 完整性 | 是否覆盖所有提出的模块 | 必须完整 |
-| 逐步消融 | 是否逐个移除组件 | 推荐 |
-| 分析深度 | 是否解释消融结果 | 推荐 |
-
-### 📁 数据集
-
-| 检查项 | 说明 | 建议 |
-|--------|------|------|
-| 公开性 | 数据集是否可获取 | 必须公开 |
-| 划分合理性 | Train/Val/Test 划分 | 标准划分 |
-| 数据泄露 | 是否有信息泄露风险 | 必须检查 |
-
-### 📝 可复现性
-
-| 检查项 | 说明 | 建议 |
-|--------|------|------|
-| 代码开源 | 是否提供代码 | 强烈推荐 |
-| 超参数 | 是否完整报告 | 必须完整 |
-| 环境说明 | 是否说明运行环境 | 推荐 |
-
-## 🛠️ API 使用
+## 📦 API Usage / API 使用
 
 ```javascript
 import { statcheck } from 'statcheck';
 
 const result = await statcheck({
-  input: './paper.pdf',  // PDF 路径或 arXiv URL
-  checks: ['seeds', 'significance', 'baseline', 'ablation'],
-  language: 'zh',        // 输出语言
+  input: './paper.pdf',
+  checks: ['randomness', 'significance', 'baseline'],
+  language: 'zh',  // 'zh' | 'en'
 });
 
-console.log(result.score);      // 综合评分
-console.log(result.issues);     // 问题列表
-console.log(result.suggestions);// 改进建议
-```
-
-## 🏗️ 技术架构
-
-```
-输入（PDF/arXiv）
-    │
-    ▼
-┌─────────────────┐
-│  文档解析层     │  ← PDF 提取、表格识别、公式解析
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  规则检查层     │  ← 正则匹配 seed、p值、baseline 年份
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  LLM 分析层     │  ← 语义理解、消融完整性、逻辑一致性
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  报告生成层     │  ← 结构化输出、评分、建议
-└─────────────────┘
+console.log(result.score);
+console.log(result.issues);
+console.log(result.suggestions);
 ```
 
 ## 🗺️ Roadmap
 
-- [x] 基础检查框架
-- [ ] PDF 解析
-- [ ] arXiv 链接支持
-- [ ] 表格自动识别
-- [ ] Web 界面
-- [ ] Rebuttal 模板生成
-- [ ] VS Code 插件
+- [x] Core check framework / 基础检查框架
+- [x] i18n (zh/en) / 中英文支持
+- [ ] PDF parsing / PDF 解析
+- [ ] arXiv link support / arXiv 链接支持
+- [ ] Web UI / Web 界面
+- [ ] Rebuttal template generation / Rebuttal 模板生成
+- [ ] LLM deep analysis / LLM 深度分析
 
-## 🤝 相关项目
+## 🤝 Related Projects / 相关项目
 
-- [Lab Roast](https://github.com/TerryTsq/lab-roast) — AI 群聊吐槽你的论文（娱乐版）
-- [Citely](https://citely.ai) — 引用真实性验证
-- [DeepCode](https://github.com/HKUDS/DeepCode) — 论文复现助手
+- [Lab Roast](https://github.com/TerryTsq/lab-roast) — Fun version / 娱乐吐槽版
+- [Citely](https://citely.ai) — Citation verification / 引用验证
+- [DeepCode](https://github.com/HKUDS/DeepCode) — Paper reproduction / 论文复现
 
 ## 📄 License
 
 MIT
 
 ---
+
+**Star ⭐ to help more researchers self-check before submission!**
 
 **Star ⭐ 一下，让更多科研人投稿前自查！**
